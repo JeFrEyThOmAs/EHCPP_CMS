@@ -1,9 +1,11 @@
-import { defineField, defineType } from 'sanity'
+import {UserIcon} from '@sanity/icons/User'
+import {defineField, defineType} from 'sanity'
 
 export const authorType = defineType({
   name: 'author',
-  title: 'Author / Contributor',
+  title: 'Authors & Contributors',
   type: 'document',
+  icon: UserIcon,
   fields: [
     defineField({
       name: 'name',
@@ -13,7 +15,6 @@ export const authorType = defineType({
     }),
     defineField({
       name: 'slug',
-      title: 'Slug',
       type: 'slug',
       options: {
         source: 'name',
@@ -23,15 +24,15 @@ export const authorType = defineType({
     }),
     defineField({
       name: 'role',
-      title: 'Role / Designation',
+      title: 'Role & Institutional Affiliation',
       type: 'string',
-      description: 'e.g., Co-founder & Director, Visiting Research Fellow, Policy Analyst',
+      description: 'e.g., Co-founder & Director, EHCPP or Independent Policy Researcher',
     }),
     defineField({
       name: 'avatar',
-      title: 'Avatar / Photo',
+      title: 'Author Photo',
       type: 'image',
-      options: { hotspot: true },
+      options: {hotspot: true},
       fields: [
         defineField({
           name: 'alt',
@@ -42,9 +43,18 @@ export const authorType = defineType({
     }),
     defineField({
       name: 'bio',
-      title: 'Short Bio',
+      title: 'Author Bio',
       type: 'text',
       rows: 4,
+    }),
+    defineField({
+      name: 'email',
+      type: 'string',
+      validation: (rule) => rule.email(),
+    }),
+    defineField({
+      name: 'socialLinks',
+      type: 'socialLinks',
     }),
   ],
   preview: {
