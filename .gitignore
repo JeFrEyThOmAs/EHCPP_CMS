@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment and local files
+*.local
+*.env
+*.pem
+/logs
+*.log
+
+# Sanity build & temp files
+studio-ehcpp/.sanity/
+studio-ehcpp/dist/
